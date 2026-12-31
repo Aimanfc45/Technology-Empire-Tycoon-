@@ -1,13 +1,13 @@
 :root {
-    --navy-950: #07111f;
-    --navy-900: #0c1b2e;
-    --navy-800: #13263d;
-    --navy-700: #1c3452;
-    --silver-100: #f4f7fb;
-    --silver-300: #c5d0dc;
-    --silver-500: #8ea0b3;
-    --gold-400: #d4b06a;
-    --gold-500: #c4963d;
+    --navy-950: #081A33;
+    --navy-900: #0C2444;
+    --navy-800: #123056;
+    --navy-700: #1C4068;
+    --silver-100: #F4F7FB;
+    --silver-300: #C0C7D4;
+    --silver-500: #8EA0B3;
+    --gold-400: #E0C27A;
+    --gold-500: #D4AF37;
     --danger: #e08b8b;
     --radius: 12px;
 }
@@ -18,7 +18,8 @@
     height: 100%;
     background-color: var(--navy-950);
     color: var(--silver-100);
-    padding: 20px 24px;
+    padding: 16px 18px;
+    -unity-font-definition: url("project://database/Assets/UI/Fonts/Montserrat-SemiBold.ttf");
 }
 
 .screen {
@@ -581,6 +582,105 @@
 
 .report-grid {
     margin-top: 4px;
+}
+
+.brand-logo {
+    width: 92px;
+    height: 92px;
+    background-image: url("project://database/Assets/UI/Brand/empire_logo_mark.jpg");
+    background-size: contain;
+    -unity-background-scale-mode: scale-to-fit;
+    margin-right: 14px;
+    flex-shrink: 0;
+}
+
+.brand-logo-large {
+    width: 168px;
+    height: 168px;
+    margin-right: 0;
+    margin-bottom: 8px;
+}
+
+.loading-screen {
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-title {
+    color: var(--silver-100);
+    font-size: 42px;
+    -unity-font-style: bold;
+    -unity-font-definition: url("project://database/Assets/UI/Fonts/Montserrat-ExtraBold.ttf");
+    margin-top: 8px;
+}
+
+.loading-tagline {
+    color: var(--gold-400);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+    margin-bottom: 18px;
+}
+
+.loading-track {
+    width: 520px;
+    height: 18px;
+    background-color: var(--navy-800);
+    border-width: 1px;
+    border-color: var(--gold-500);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.loading-fill {
+    height: 100%;
+    width: 8%;
+    background-color: var(--gold-500);
+}
+
+.loading-status {
+    color: var(--silver-300);
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.hud-bar {
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--navy-900);
+    border-width: 1px;
+    border-color: var(--gold-500);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+}
+
+.hud-chip {
+    color: var(--gold-400);
+    font-size: 15px;
+    margin-left: 12px;
+    -unity-font-style: bold;
+}
+
+.action-row-dash {
+    flex-direction: row;
+    margin-top: 8px;
+}
+
+.action-row-dash .primary-button,
+.action-row-dash .secondary-button {
+    flex-grow: 1;
+    margin-top: 0;
+    margin-right: 8px;
+    min-height: 52px;
+    font-size: 16px;
+}
+
+.dash-sidebar .brand-logo {
+    width: 64px;
+    height: 64px;
+    margin-right: 0;
+    margin-bottom: 6px;
 }
 
 .ledger-scroll {

@@ -1,12 +1,22 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="project://database/Assets/UI/AppShell.uss" />
     <ui:VisualElement name="shell" class="shell">
+        <ui:VisualElement name="loading-screen" class="screen loading-screen">
+            <ui:VisualElement class="brand-logo brand-logo-large" />
+            <ui:Label text="TECHNOLOGY EMPIRE TYCOON" class="loading-title" />
+            <ui:Label text="BUILD  ·  INNOVATE  ·  MANAGE  ·  EXPAND" class="loading-tagline" />
+            <ui:VisualElement class="loading-track">
+                <ui:VisualElement name="loading-fill" class="loading-fill" />
+            </ui:VisualElement>
+            <ui:Label name="loading-status" text="Loading resources..." class="loading-status" />
+        </ui:VisualElement>
         <ui:VisualElement name="menu-screen" class="screen">
             <ui:VisualElement class="topbar">
+                <ui:VisualElement class="brand-logo" />
                 <ui:VisualElement class="brand-block">
                     <ui:Label text="TECHNOLOGY EMPIRE TYCOON" class="brand-kicker" />
                     <ui:Label text="Build Your Empire" class="brand-title" />
-                    <ui:Label text="Create the Future." class="brand-tagline" />
+                    <ui:Label text="BUILD  ·  INNOVATE  ·  MANAGE  ·  EXPAND" class="brand-tagline" />
                 </ui:VisualElement>
                 <ui:Label text="LANDSCAPE  ·  1892" class="year-chip" />
             </ui:VisualElement>
@@ -47,6 +57,7 @@
 
         <ui:VisualElement name="slots-screen" class="screen">
             <ui:VisualElement class="topbar">
+                <ui:VisualElement class="brand-logo" />
                 <ui:VisualElement class="brand-block">
                     <ui:Label text="CONTINUE" class="brand-kicker" />
                     <ui:Label text="Save Slots" class="brand-title" />
@@ -61,6 +72,7 @@
 
         <ui:VisualElement name="create-screen" class="screen">
             <ui:VisualElement class="topbar">
+                <ui:VisualElement class="brand-logo" />
                 <ui:VisualElement class="brand-block">
                     <ui:Label text="NEW GAME" class="brand-kicker" />
                     <ui:Label text="Found Your Company" class="brand-title" />
@@ -105,6 +117,7 @@
 
         <ui:VisualElement name="founded-screen" class="screen">
             <ui:VisualElement class="topbar">
+                <ui:VisualElement class="brand-logo" />
                 <ui:VisualElement class="brand-block">
                     <ui:Label text="COMPANY FOUNDED" class="brand-kicker" />
                     <ui:Label name="founded-company" class="brand-title" />
@@ -148,6 +161,7 @@
 
         <ui:VisualElement name="dashboard-screen" class="screen dashboard-screen">
             <ui:VisualElement class="dash-sidebar">
+                <ui:VisualElement class="brand-logo" />
                 <ui:Label text="TECHNOLOGY EMPIRE" class="panel-kicker" />
                 <ui:Label name="dash-company" class="dash-company" />
                 <ui:Label name="dash-brand" class="dash-brand" />
@@ -163,6 +177,17 @@
                 <ui:Button name="dash-menu-button" text="Main Menu" class="ghost-button dash-menu" />
             </ui:VisualElement>
             <ui:VisualElement class="dash-main">
+                <ui:VisualElement class="hud-bar">
+                    <ui:VisualElement class="brand-logo" />
+                    <ui:VisualElement class="brand-block">
+                        <ui:Label name="hud-company" class="dash-company" />
+                        <ui:Label name="hud-industry" class="dash-brand" />
+                    </ui:VisualElement>
+                    <ui:Label name="hud-cash" class="hud-chip" />
+                    <ui:Label name="hud-employees" class="hud-chip" />
+                    <ui:Label name="hud-reputation" class="hud-chip" />
+                    <ui:Label name="hud-date" class="hud-chip" />
+                </ui:VisualElement>
                 <ui:VisualElement class="dash-top">
                     <ui:VisualElement>
                         <ui:Label name="dash-kicker" text="OVERVIEW" class="panel-kicker" />
@@ -182,8 +207,8 @@
                     </ui:VisualElement>
                     <ui:VisualElement class="dash-split">
                         <ui:VisualElement class="panel dash-panel">
-                            <ui:Label text="CASH POSITION" class="panel-kicker" />
-                            <ui:Label text="Opening balance" class="section-title dash-section" />
+                            <ui:Label text="FINANCIAL OVERVIEW" class="panel-kicker" />
+                            <ui:Label text="Recorded totals" class="section-title dash-section" />
                             <ui:VisualElement class="chart-bars">
                                 <ui:VisualElement class="chart-col">
                                     <ui:VisualElement class="chart-track"><ui:VisualElement name="chart-cash-bar" class="chart-bar chart-bar-gold" /></ui:VisualElement>
@@ -217,6 +242,12 @@
                         <ui:Label name="overview-founder" class="identity-chip" />
                         <ui:Label name="overview-industry" class="identity-chip" />
                         <ui:Label name="overview-brand" class="identity-chip" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="action-row-dash">
+                        <ui:Button name="action-products" text="Develop Product" class="primary-button" />
+                        <ui:Button name="action-stores" text="Open Store" class="secondary-button" />
+                        <ui:Button name="action-employees" text="Hire Employee" class="secondary-button" />
+                        <ui:Button name="action-research" text="Start Research" class="secondary-button" />
                     </ui:VisualElement>
                 </ui:VisualElement>
 

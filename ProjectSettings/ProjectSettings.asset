@@ -162,8 +162,7 @@ PlayerSettings:
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
   bundleVersion: 1.0
-  preloadedAssets:
-  - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   xboxOneDisableKinectGpuReservation: 1
@@ -318,40 +317,17 @@ PlayerSettings:
   androidAdaptiveIconVectorDrawableMonochrome: {fileID: 0}
   androidAdaptiveBannerVectorDrawableBackground: {fileID: 0}
   androidAdaptiveBannerVectorDrawableForeground: {fileID: 0}
-  m_BuildTargetIcons: []
+  m_BuildTargetIcons:
+  - m_BuildTarget: 
+    m_Icons:
+    - serializedVersion: 2
+      m_Icon: {fileID: 2800000, guid: 32874d9c59b6e0b4ba08480e202588d7, type: 3}
+      m_Width: 128
+      m_Height: 128
+      m_Kind: 0
   m_BuildTargetPlatformIcons:
   - m_BuildTarget: Android
     m_Icons:
-    - m_Textures: []
-      m_Width: 432
-      m_Height: 432
-      m_Kind: 2
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 324
-      m_Height: 324
-      m_Kind: 2
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 216
-      m_Height: 216
-      m_Kind: 2
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 162
-      m_Height: 162
-      m_Kind: 2
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 108
-      m_Height: 108
-      m_Kind: 2
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 81
-      m_Height: 81
-      m_Kind: 2
-      m_SubKind: 
     - m_Textures: []
       m_Width: 640
       m_Height: 360
@@ -376,6 +352,54 @@ PlayerSettings:
       m_Width: 160
       m_Height: 90
       m_Kind: 3
+      m_SubKind: 
+    - m_Textures:
+      - {fileID: 2800000, guid: 7626889a1b5f86f47bd7723594c5ee08, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      m_Width: 432
+      m_Height: 432
+      m_Kind: 2
+      m_SubKind: 
+    - m_Textures:
+      - {fileID: 2800000, guid: 7626889a1b5f86f47bd7723594c5ee08, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      m_Width: 324
+      m_Height: 324
+      m_Kind: 2
+      m_SubKind: 
+    - m_Textures:
+      - {fileID: 2800000, guid: 7626889a1b5f86f47bd7723594c5ee08, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      m_Width: 216
+      m_Height: 216
+      m_Kind: 2
+      m_SubKind: 
+    - m_Textures:
+      - {fileID: 2800000, guid: 7626889a1b5f86f47bd7723594c5ee08, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      m_Width: 162
+      m_Height: 162
+      m_Kind: 2
+      m_SubKind: 
+    - m_Textures:
+      - {fileID: 2800000, guid: 7626889a1b5f86f47bd7723594c5ee08, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      m_Width: 108
+      m_Height: 108
+      m_Kind: 2
+      m_SubKind: 
+    - m_Textures:
+      - {fileID: 2800000, guid: 7626889a1b5f86f47bd7723594c5ee08, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      - {fileID: 2800000, guid: 3f2db3d8e1efefb4daaedff3552c95ea, type: 3}
+      m_Width: 81
+      m_Height: 81
+      m_Kind: 2
       m_SubKind: 
   m_BuildTargetBatching: []
   m_UseLegacyStaticBatchingDefault: 0

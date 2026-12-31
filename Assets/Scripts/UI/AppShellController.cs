@@ -10,7 +10,7 @@ namespace TechnologyEmpire.UI
     {
         private static readonly string[] Screens =
         {
-            "menu-screen", "slots-screen", "create-screen", "founded-screen", "dashboard-screen"
+            "loading-screen", "menu-screen", "slots-screen", "create-screen", "founded-screen", "dashboard-screen"
         };
 
         private static readonly string[] DashboardPages =
@@ -56,7 +56,7 @@ namespace TechnologyEmpire.UI
             uiVersion = version;
             root = rootElement;
             Bind();
-            ShowMenu();
+            ShowLoading();
         }
 
         private void Bind()
@@ -80,6 +80,10 @@ namespace TechnologyEmpire.UI
             root.Q<Button>("save-slot-1").clicked += () => SaveSlot(1);
             root.Q<Button>("save-slot-2").clicked += () => SaveSlot(2);
             root.Q<Button>("save-slot-3").clicked += () => SaveSlot(3);
+            root.Q<Button>("action-products").clicked += () => ShowDashboardPage("products");
+            root.Q<Button>("action-stores").clicked += () => ShowDashboardPage("stores");
+            root.Q<Button>("action-employees").clicked += () => ShowDashboardPage("employees");
+            root.Q<Button>("action-research").clicked += () => ShowDashboardPage("research");
 
             for (int i = 0; i < DashboardPages.Length; i++)
             {
@@ -110,6 +114,34 @@ namespace TechnologyEmpire.UI
                 industryList.Add(button);
                 industryButtons.Add(button);
             }
+        }
+
+        public void ShowLoading()
+        {
+            SetScreen("loading-screen");
+            root.Q<VisualElement>("loading-fill").style.width = Length.Percent(12f);
+            root.Q<Label>("loading-status").text = "Loading company systems...";
+            root.schedule.Execute(() =>
+            {
+                if (root.Q<VisualElement>("loading-screen").resolvedStyle.display != DisplayStyle.Flex)
+                {
+                    return;
+                }
+
+                root.Q<VisualElement>("loading-fill").style.width = Length.Percent(68f);
+                root.Q<Label>("loading-status").text = "Preparing the 1892 company desk...";
+            }).StartingIn(250);
+            root.schedule.Execute(() =>
+            {
+                if (root.Q<VisualElement>("loading-screen").resolvedStyle.display != DisplayStyle.Flex)
+                {
+                    return;
+                }
+
+                root.Q<VisualElement>("loading-fill").style.width = Length.Percent(100f);
+                root.Q<Label>("loading-status").text = "Ready.";
+                ShowMenu();
+            }).StartingIn(700);
         }
 
         public void ShowMenu()
@@ -288,6 +320,12 @@ namespace TechnologyEmpire.UI
             root.Q<Label>("dash-company").text = state.CompanyName;
             root.Q<Label>("dash-brand").text = state.BrandName + "  ·  " + state.IndustryName;
             root.Q<Label>("dash-date").text = state.DateLabel;
+            root.Q<Label>("hud-company").text = state.CompanyName;
+            root.Q<Label>("hud-industry").text = state.BrandName + "  ·  " + state.IndustryName;
+            root.Q<Label>("hud-cash").text = "Cash  " + Money(state.Cash);
+            root.Q<Label>("hud-employees").text = "Employees  " + state.Employees.Count;
+            root.Q<Label>("hud-reputation").text = "Reputation  " + state.Reputation;
+            root.Q<Label>("hud-date").text = state.DateLabel;
             root.Q<Label>("dash-kicker").text = PageKicker(activeDashboardPage);
             root.Q<Label>("dash-title").text = PageTitle(activeDashboardPage);
 
