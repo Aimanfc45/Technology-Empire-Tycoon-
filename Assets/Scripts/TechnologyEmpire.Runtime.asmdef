@@ -1,7 +1,9 @@
 {
     "name": "TechnologyEmpire.Runtime",
     "rootNamespace": "TechnologyEmpire",
-    "references": [],
+    "references": [
+        "Unity.InputSystem"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

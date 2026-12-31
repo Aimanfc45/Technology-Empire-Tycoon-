@@ -84,6 +84,14 @@ namespace TechnologyEmpire.UI
             root.Q<Button>("action-stores").clicked += () => ShowDashboardPage("stores");
             root.Q<Button>("action-employees").clicked += () => ShowDashboardPage("employees");
             root.Q<Button>("action-research").clicked += () => ShowDashboardPage("research");
+            root.Q<Button>("camera-reset-button").clicked += ResetCamera;
+            root.Q<Button>("camera-rotate-left").clicked += () => RotateCamera(-25f);
+            root.Q<Button>("camera-rotate-right").clicked += () => RotateCamera(25f);
+            root.Q<Button>("camera-zoom-in").clicked += () => ZoomCamera(-4f);
+            root.Q<Button>("camera-zoom-out").clicked += () => ZoomCamera(4f);
+            root.Q<Button>("graphics-low").clicked += () => ApplyGraphics("Low");
+            root.Q<Button>("graphics-medium").clicked += () => ApplyGraphics("Medium");
+            root.Q<Button>("graphics-high").clicked += () => ApplyGraphics("High");
 
             for (int i = 0; i < DashboardPages.Length; i++)
             {
@@ -408,6 +416,40 @@ namespace TechnologyEmpire.UI
             root.Q<Label>("settings-company").text = "Company: " + state.CompanyName;
             root.Q<Label>("settings-brand").text = "Brand: " + state.BrandName;
             root.Q<Label>("settings-founder").text = "Founder: " + state.FounderName;
+            root.Q<Label>("settings-graphics").text = "Graphics: " + TechnologyEmpire.World.GraphicsPresets.Current;
+        }
+
+        public void ResetCamera()
+        {
+            if (TechnologyEmpire.World.HeadquartersWorld.Instance != null && TechnologyEmpire.World.HeadquartersWorld.Instance.CameraController != null)
+            {
+                TechnologyEmpire.World.HeadquartersWorld.Instance.CameraController.ResetView();
+            }
+        }
+
+        public void RotateCamera(float degrees)
+        {
+            if (TechnologyEmpire.World.HeadquartersWorld.Instance != null && TechnologyEmpire.World.HeadquartersWorld.Instance.CameraController != null)
+            {
+                TechnologyEmpire.World.HeadquartersWorld.Instance.CameraController.RotateBy(degrees);
+            }
+        }
+
+        public void ZoomCamera(float amount)
+        {
+            if (TechnologyEmpire.World.HeadquartersWorld.Instance != null && TechnologyEmpire.World.HeadquartersWorld.Instance.CameraController != null)
+            {
+                TechnologyEmpire.World.HeadquartersWorld.Instance.CameraController.ZoomBy(amount);
+            }
+        }
+
+        public void ApplyGraphics(string preset)
+        {
+            TechnologyEmpire.World.GraphicsPresets.Apply(preset);
+            if (root != null)
+            {
+                root.Q<Label>("settings-graphics").text = "Graphics: " + TechnologyEmpire.World.GraphicsPresets.Current;
+            }
         }
 
         public void SelectRole(string roleId)
@@ -558,6 +600,26 @@ namespace TechnologyEmpire.UI
             {
                 VisualElement screen = root.Q<VisualElement>(Screens[i]);
                 screen.style.display = Screens[i] == screenName ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+
+            bool world = screenName == "dashboard-screen";
+            root.EnableInClassList("shell-world", world);
+            root.style.backgroundColor = world ? new Color(0f, 0f, 0f, 0f) : new Color(0.031f, 0.102f, 0.2f, 1f);
+            VisualElement shell = root.Q<VisualElement>("shell");
+            if (shell != null)
+            {
+                shell.style.backgroundColor = world ? new Color(0f, 0f, 0f, 0f) : new Color(0.031f, 0.102f, 0.2f, 1f);
+            }
+            VisualElement dashboard = root.Q<VisualElement>("dashboard-screen");
+            VisualElement main = root.Q<VisualElement>(className: "dash-main");
+            if (dashboard != null)
+            {
+                dashboard.style.backgroundColor = world ? new Color(0f, 0f, 0f, 0f) : StyleKeyword.Null;
+            }
+
+            if (main != null)
+            {
+                main.style.backgroundColor = world ? new Color(0f, 0f, 0f, 0f) : StyleKeyword.Null;
             }
         }
     }

@@ -2,7 +2,8 @@
     "name": "TechnologyEmpire.Editor",
     "rootNamespace": "TechnologyEmpire.Editor",
     "references": [
-        "TechnologyEmpire.Runtime"
+        "TechnologyEmpire.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "includePlatforms": [
         "Editor"
