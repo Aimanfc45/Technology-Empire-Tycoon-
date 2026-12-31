@@ -22,6 +22,30 @@
     -unity-font-definition: url("project://database/Assets/UI/Fonts/Montserrat-SemiBold.ttf");
 }
 
+.shell-world {
+    background-color: rgba(8, 26, 51, 0);
+}
+
+.shell-world .dashboard-screen,
+.shell-world .dash-main,
+.shell-world .dash-page,
+.shell-world .dash-split {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.shell-world .panel,
+.shell-world .dash-sidebar,
+.shell-world .hud-bar,
+.shell-world .kpi-card,
+.shell-world .menu-panel {
+    background-color: rgba(12, 36, 68, 0.9);
+}
+
+.shell-world .dash-split {
+    flex-grow: 0;
+    height: 220px;
+}
+
 .screen {
     flex-grow: 1;
     width: 100%;
@@ -398,7 +422,7 @@
 }
 
 .nav-button {
-    min-height: 48px;
+    min-height: 40px;
     margin-top: 6px;
     background-color: var(--navy-800);
     color: var(--silver-100);
