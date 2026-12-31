@@ -34,6 +34,9 @@
 .DS_Store
 Thumbs.db
 
+# Unity Android build cache
+.utmp/
+
 # Builds
 *.apk
 *.aab

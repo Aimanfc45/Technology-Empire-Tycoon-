@@ -50,10 +50,12 @@ namespace TechnologyEmpire.UI
         {
             root.Q<Button>("new-game-button").clicked += StartNewGame;
             root.Q<Button>("continue-button").clicked += ShowSlots;
+            root.Q<Button>("resume-button").clicked += ResumeSession;
             root.Q<Button>("slots-back-button").clicked += ShowMenu;
             root.Q<Button>("create-back-button").clicked += ShowMenu;
             root.Q<Button>("found-company-button").clicked += FoundCompany;
-            root.Q<Button>("founded-menu-button").clicked += ReturnToMenu;
+            root.Q<Button>("founded-menu-button").clicked += ShowMenu;
+            root.Q<Button>("founded-new-button").clicked += StartNewGame;
 
             VisualElement industryList = root.Q<VisualElement>("industry-list");
             industryList.Clear();
@@ -83,15 +85,17 @@ namespace TechnologyEmpire.UI
         public void ShowMenu()
         {
             SetScreen("menu-screen");
+            bool hasCompany = GameSession.Instance != null && GameSession.Instance.HasActiveCompany;
+            root.Q<Button>("resume-button").SetEnabled(hasCompany);
             Label status = root.Q<Label>("menu-status");
-            if (GameSession.Instance != null && GameSession.Instance.HasActiveCompany)
+            if (hasCompany)
             {
                 GameState state = GameSession.Instance.Current;
-                status.text = "Active company this session: " + state.CompanyName + "  ·  " + state.DateLabel;
+                status.text = "Session company: " + state.CompanyName + "  ·  " + state.BrandName + "  ·  " + state.DateLabel;
             }
             else
             {
-                status.text = "Start a new company in 1892. Save slots are prepared, and loading a saved game is the next foundation step.";
+                status.text = "No company is active. Start a new game to found one in 1892.";
             }
         }
 
@@ -117,16 +121,39 @@ namespace TechnologyEmpire.UI
             {
                 var row = new VisualElement();
                 row.AddToClassList("slot-row");
+
+                var copy = new VisualElement();
+                copy.AddToClassList("slot-copy");
                 var title = new Label("Save Slot " + slot);
                 title.AddToClassList("slot-title");
-                var detail = new Label("Empty. Manual save and load are not implemented in this foundation step.");
+                var detail = new Label("Empty. There is no saved company in this slot.");
                 detail.AddToClassList("slot-detail");
-                row.Add(title);
-                row.Add(detail);
+                copy.Add(title);
+                copy.Add(detail);
+
+                var loadButton = new Button();
+                loadButton.name = "load-slot-" + slot;
+                loadButton.text = "Load";
+                loadButton.AddToClassList("secondary-button");
+                loadButton.SetEnabled(false);
+
+                row.Add(copy);
+                row.Add(loadButton);
                 list.Add(row);
             }
 
             SetScreen("slots-screen");
+        }
+
+        public void ResumeSession()
+        {
+            if (GameSession.Instance == null || !GameSession.Instance.HasActiveCompany)
+            {
+                ShowMenu();
+                return;
+            }
+
+            ShowFoundedCompany();
         }
 
         public void SelectIndustry(string industryId)
@@ -178,11 +205,6 @@ namespace TechnologyEmpire.UI
             root.Q<Label>("founded-cash").text = "$" + state.Cash.ToString("N0");
             root.Q<Label>("founded-reputation").text = state.Reputation.ToString();
             SetScreen("founded-screen");
-        }
-
-        public void ReturnToMenu()
-        {
-            ShowMenu();
         }
 
         private void RefreshIndustrySelection()
