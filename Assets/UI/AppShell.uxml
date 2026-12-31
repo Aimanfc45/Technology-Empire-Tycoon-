@@ -222,16 +222,53 @@
 
                 <ui:VisualElement name="page-finance" class="dash-page">
                     <ui:VisualElement class="kpi-row">
+                        <ui:VisualElement class="kpi-card"><ui:Label text="OPENING CAPITAL" class="stat-label" /><ui:Label name="finance-capital" class="kpi-value" /></ui:VisualElement>
                         <ui:VisualElement class="kpi-card"><ui:Label text="CASH" class="stat-label" /><ui:Label name="finance-cash" class="kpi-value" /></ui:VisualElement>
                         <ui:VisualElement class="kpi-card"><ui:Label text="REVENUE" class="stat-label" /><ui:Label name="finance-revenue" class="kpi-value" /></ui:VisualElement>
                         <ui:VisualElement class="kpi-card"><ui:Label text="EXPENSES" class="stat-label" /><ui:Label name="finance-expenses" class="kpi-value" /></ui:VisualElement>
-                        <ui:VisualElement class="kpi-card"><ui:Label text="PROFIT" class="stat-label" /><ui:Label name="finance-profit" class="kpi-value" /></ui:VisualElement>
+                        <ui:VisualElement class="kpi-card"><ui:Label text="NET PROFIT" class="stat-label" /><ui:Label name="finance-profit" class="kpi-value" /></ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement class="panel dash-panel fill-panel">
-                        <ui:Label text="LEDGER" class="panel-kicker" />
-                        <ui:Label text="Recorded transactions" class="section-title dash-section" />
-                        <ui:Label text="Founding capital is cash on hand. It is not counted as revenue." class="body-text" />
-                        <ui:VisualElement name="ledger-list" class="activity-list" />
+                    <ui:VisualElement class="dash-split">
+                        <ui:VisualElement class="panel dash-panel">
+                            <ui:Label text="RECORDED TOTALS" class="panel-kicker" />
+                            <ui:Label text="From the ledger" class="section-title dash-section" />
+                            <ui:VisualElement class="chart-bars">
+                                <ui:VisualElement class="chart-col">
+                                    <ui:VisualElement class="chart-track"><ui:VisualElement name="finance-cash-bar" class="chart-bar chart-bar-gold" /></ui:VisualElement>
+                                    <ui:Label text="Cash" class="chart-caption" />
+                                    <ui:Label name="finance-cash-chart" class="chart-amount" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="chart-col">
+                                    <ui:VisualElement class="chart-track"><ui:VisualElement name="finance-revenue-bar" class="chart-bar" /></ui:VisualElement>
+                                    <ui:Label text="Revenue" class="chart-caption" />
+                                    <ui:Label name="finance-revenue-chart" class="chart-amount" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="chart-col">
+                                    <ui:VisualElement class="chart-track"><ui:VisualElement name="finance-expense-bar" class="chart-bar chart-bar-silver" /></ui:VisualElement>
+                                    <ui:Label text="Expenses" class="chart-caption" />
+                                    <ui:Label name="finance-expense-chart" class="chart-amount" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="chart-col">
+                                    <ui:VisualElement class="chart-track"><ui:VisualElement name="finance-profit-bar" class="chart-bar chart-bar-gold" /></ui:VisualElement>
+                                    <ui:Label text="Profit" class="chart-caption" />
+                                    <ui:Label name="finance-profit-chart" class="chart-amount" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="panel dash-panel">
+                            <ui:Label text="LEDGER" class="panel-kicker" />
+                            <ui:Label text="Transaction history" class="section-title dash-section" />
+                            <ui:Label text="Founding capital is cash on hand. It is not counted as revenue. Payments that would make cash negative are refused." class="body-text" />
+                            <ui:ScrollView name="ledger-scroll" class="ledger-scroll">
+                                <ui:VisualElement name="ledger-list" class="activity-list" />
+                            </ui:ScrollView>
+                            <ui:Label name="finance-status" class="menu-status" />
+                            <ui:VisualElement class="save-row">
+                                <ui:Button name="save-slot-1" text="Save Slot 1" class="secondary-button save-button" />
+                                <ui:Button name="save-slot-2" text="Save Slot 2" class="secondary-button save-button" />
+                                <ui:Button name="save-slot-3" text="Save Slot 3" class="secondary-button save-button" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
 
@@ -254,12 +291,17 @@
                         <ui:Label text="STORES" class="panel-kicker" />
                         <ui:Label text="Physical premises" class="section-title dash-section" />
                         <ui:Label name="stores-cash" class="body-text" />
+                        <ui:Label text="Store name" class="field-label" />
+                        <ui:TextField name="store-name-field" class="text-field" />
+                        <ui:Button name="open-store-button" text="Open Store" class="primary-button" />
+                        <ui:Label name="store-error" class="error-text" />
                         <ui:VisualElement class="table-head">
                             <ui:Label text="Store" class="table-cell" />
-                            <ui:Label text="Staff" class="table-cell" />
+                            <ui:Label text="Opening cost" class="table-cell" />
                             <ui:Label text="Status" class="table-cell" />
                         </ui:VisualElement>
-                        <ui:Label text="No stores are open." class="empty-row" />
+                        <ui:VisualElement name="store-list" class="activity-list" />
+                        <ui:Label name="store-empty" text="No stores are open." class="empty-row" />
                     </ui:VisualElement>
                 </ui:VisualElement>
 
@@ -282,12 +324,22 @@
                         <ui:Label text="EMPLOYEES" class="panel-kicker" />
                         <ui:Label text="Payroll" class="section-title dash-section" />
                         <ui:Label name="employees-payroll" class="body-text" />
+                        <ui:Label text="Employee name" class="field-label" />
+                        <ui:TextField name="employee-name-field" class="text-field" />
+                        <ui:VisualElement class="role-row">
+                            <ui:Button name="role-salesperson" text="Salesperson  ·  $80" class="secondary-button role-button" />
+                            <ui:Button name="role-clerk" text="Order Clerk  ·  $70" class="secondary-button role-button" />
+                            <ui:Button name="role-manager" text="Store Manager  ·  $120" class="secondary-button role-button" />
+                        </ui:VisualElement>
+                        <ui:Button name="hire-employee-button" text="Hire Employee" class="primary-button" />
+                        <ui:Label name="employee-error" class="error-text" />
                         <ui:VisualElement class="table-head">
                             <ui:Label text="Name" class="table-cell" />
                             <ui:Label text="Role" class="table-cell" />
                             <ui:Label text="Wage" class="table-cell" />
                         </ui:VisualElement>
-                        <ui:Label text="No employees have been hired." class="empty-row" />
+                        <ui:VisualElement name="employee-list" class="activity-list" />
+                        <ui:Label name="employee-empty" text="No employees have been hired." class="empty-row" />
                     </ui:VisualElement>
                 </ui:VisualElement>
 
@@ -325,7 +377,7 @@
                         <ui:Label name="settings-brand" class="report-line" />
                         <ui:Label name="settings-founder" class="report-line" />
                         <ui:Label text="Orientation: Landscape" class="report-line" />
-                        <ui:Label text="There are no in-app purchases. Save slots are listed from the main menu and remain empty until saving is available." class="body-text" />
+                        <ui:Label text="There are no in-app purchases. Save the company, including its financial records, from Finance." class="body-text" />
                         <ui:Button name="settings-menu-button" text="Return to Main Menu" class="secondary-button" />
                     </ui:VisualElement>
                 </ui:VisualElement>

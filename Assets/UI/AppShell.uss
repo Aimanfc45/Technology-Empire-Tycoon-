@@ -582,3 +582,23 @@
 .report-grid {
     margin-top: 4px;
 }
+
+.ledger-scroll {
+    flex-grow: 1;
+    margin-top: 8px;
+}
+
+.save-row,
+.role-row {
+    flex-direction: row;
+    margin-top: 8px;
+}
+
+.save-button,
+.role-button {
+    flex-grow: 1;
+    margin-top: 0;
+    margin-right: 8px;
+    min-height: 52px;
+    font-size: 16px;
+}
