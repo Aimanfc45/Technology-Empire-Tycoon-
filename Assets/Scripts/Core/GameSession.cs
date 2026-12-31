@@ -25,6 +25,11 @@ namespace TechnologyEmpire.Core
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            Screen.autorotateToPortrait = false;
+            Screen.autorotateToPortraitUpsideDown = false;
+            Screen.autorotateToLandscapeLeft = true;
+            Screen.autorotateToLandscapeRight = true;
+            Screen.orientation = ScreenOrientation.LandscapeLeft;
         }
 
         public void Clear()
