@@ -1,0 +1,59 @@
+using NUnit.Framework;
+using TechnologyEmpire.Core;
+
+namespace TechnologyEmpire.Tests
+{
+    public sealed class CompanyRulesTests
+    {
+        [Test]
+        public void Normalize_CollapsesWhitespace()
+        {
+            Assert.AreEqual("Aether Works", CompanyRules.Normalize("  Aether   Works  "));
+        }
+
+        [Test]
+        public void TryValidateName_RejectsShortName()
+        {
+            bool ok = CompanyRules.TryValidateName("Company name", "AB", out _, out string error);
+            Assert.IsFalse(ok);
+            Assert.IsNotNull(error);
+        }
+
+        [Test]
+        public void TryCreateCompany_Creates1892State()
+        {
+            var draft = new CompanyDraft
+            {
+                FounderName = "Amina Rahman",
+                CompanyName = "Aether Works",
+                BrandName = "Aether",
+                IndustryId = "electronics"
+            };
+
+            bool ok = CompanyRules.TryCreateCompany(draft, 1892, out GameState state, out string error);
+            Assert.IsTrue(ok, error);
+            Assert.AreEqual("Aether Works", state.CompanyName);
+            Assert.AreEqual("Aether", state.BrandName);
+            Assert.AreEqual(1892, state.Year);
+            Assert.AreEqual(1, state.Month);
+            Assert.AreEqual(1, state.Day);
+            Assert.AreEqual(GameConstants.StartingCash, state.Cash);
+        }
+
+        [Test]
+        public void TryCreateCompany_RejectsLockedIndustry()
+        {
+            var draft = new CompanyDraft
+            {
+                FounderName = "Amina Rahman",
+                CompanyName = "Aether Works",
+                BrandName = "Aether",
+                IndustryId = "auto"
+            };
+
+            bool ok = CompanyRules.TryCreateCompany(draft, 1892, out _, out string error);
+            Assert.IsFalse(ok);
+            StringAssert.Contains("not available in 1892", error);
+        }
+    }
+}

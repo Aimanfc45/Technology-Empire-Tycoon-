@@ -4,7 +4,19 @@ Build Your Empire. Create the Future.
 
 Permainan pengurusan perniagaan dan tycoon teknologi untuk Android. Pemain bermula pada tahun 1892, menubuhkan syarikat sendiri, dan membina empayar merentas industri teknologi.
 
-Status semasa: **fasa perancangan**. Spesifikasi induk sudah dikunci dalam repository. Kod permainan belum bermula.
+Status semasa: **Fasa 1 — Foundation sedang dibangunkan**. Spesifikasi induk kekal dalam `docs/`. Asas pertama yang sudah dibina ialah menu utama, permainan baru, dan penubuhan syarikat.
+
+## Buka projek
+
+- Editor: Unity **6000.7.1f1**
+- Scene mula: `Assets/Scenes/Main.unity`
+- Platform sasaran: Android, landscape sahaja
+- Package: `com.technologyempire.tycoon`
+
+Menu Editor:
+
+- `Technology Empire > Setup Project`
+- `Technology Empire > Apply Android Build Configuration`
 
 ## Dokumen
 
@@ -30,4 +42,4 @@ Status semasa: **fasa perancangan**. Spesifikasi induk sudah dikunci dalam repos
 2. **Empire Expansion** — kilang, R&D, industri tambahan, pesaing AI, antarabangsa, saham
 3. **Global Domination** — anugerah 3D, pengambilalihan, teknologi masa depan, APK
 
-Pembangunan kod Fasa 1 bermula selepas keputusan terbuka dalam `docs/DESIGN-DECISIONS.md` disahkan atau cadangan lalainya diterima.
+Sistem Fasa 1 yang belum dibina: kewangan operasi, produk, kedai, jualan, pekerja, kalendar berjalan, dan simpanan sebenar.

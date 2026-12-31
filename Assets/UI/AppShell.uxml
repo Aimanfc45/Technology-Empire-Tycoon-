@@ -1,0 +1,122 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="project://database/Assets/UI/AppShell.uss" />
+    <ui:VisualElement name="shell" class="shell">
+        <ui:VisualElement name="menu-screen" class="screen">
+            <ui:VisualElement class="topbar">
+                <ui:VisualElement>
+                    <ui:Label text="TECHNOLOGY EMPIRE TYCOON" class="brand-kicker" />
+                    <ui:Label text="Build Your Empire" class="brand-title" />
+                    <ui:Label text="Create the Future." class="brand-tagline" />
+                </ui:VisualElement>
+                <ui:Label text="YEAR 1892" class="year-chip" />
+            </ui:VisualElement>
+            <ui:VisualElement class="menu-body">
+                <ui:VisualElement class="menu-panel">
+                    <ui:Button name="new-game-button" text="New Game" class="primary-button" />
+                    <ui:Button name="continue-button" text="Continue" class="secondary-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="menu-copy">
+                    <ui:Label text="A management empire, starting in 1892." class="menu-copy-title" />
+                    <ui:Label text="Name your company and brand, choose an industry that exists in 1892, and found the firm with starting capital. Later Phase 1 systems plug into this same session." class="menu-copy-text" />
+                    <ui:Label name="menu-status" class="menu-status" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="slots-screen" class="screen">
+            <ui:VisualElement class="topbar">
+                <ui:VisualElement>
+                    <ui:Label text="CONTINUE" class="brand-kicker" />
+                    <ui:Label text="Save Slots" class="brand-title" />
+                </ui:VisualElement>
+                <ui:Button name="slots-back-button" text="Back" class="ghost-button" />
+            </ui:VisualElement>
+            <ui:VisualElement class="panel">
+                <ui:Label text="Three device slots are reserved for the save system." class="section-subtitle" />
+                <ui:VisualElement name="slot-list" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="create-screen" class="screen">
+            <ui:VisualElement class="topbar">
+                <ui:VisualElement>
+                    <ui:Label text="NEW GAME" class="brand-kicker" />
+                    <ui:Label text="Found Your Company" class="brand-title" />
+                </ui:VisualElement>
+                <ui:Label text="1 JANUARY 1892" class="year-chip" />
+            </ui:VisualElement>
+            <ui:ScrollView name="create-scroll" class="scroll">
+                <ui:VisualElement class="create-layout">
+                    <ui:VisualElement class="panel create-form">
+                        <ui:Label text="Company identity" class="section-title" />
+                        <ui:Label text="Founder name" class="field-label" />
+                        <ui:TextField name="founder-field" class="text-field" />
+                        <ui:Label text="Company name" class="field-label" />
+                        <ui:TextField name="company-field" class="text-field" />
+                        <ui:Label text="Brand name" class="field-label" />
+                        <ui:TextField name="brand-field" class="text-field" />
+                        <ui:Label name="create-error" class="error-text" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="panel create-side">
+                        <ui:Label text="Starting industry" class="section-title" />
+                        <ui:Label name="industry-summary" class="section-subtitle" />
+                        <ui:VisualElement name="industry-list" class="industry-list" />
+                        <ui:VisualElement class="stat-row">
+                            <ui:VisualElement class="stat-card">
+                                <ui:Label text="START YEAR" class="stat-label" />
+                                <ui:Label name="year-value" text="1892" class="stat-value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="stat-card">
+                                <ui:Label text="STARTING CAPITAL" class="stat-label" />
+                                <ui:Label name="capital-value" text="$25,000" class="stat-value" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:VisualElement class="action-row">
+                <ui:Button name="create-back-button" text="Back" class="ghost-button" />
+                <ui:Button name="found-company-button" text="Found Company" class="primary-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="founded-screen" class="screen">
+            <ui:VisualElement class="topbar">
+                <ui:VisualElement>
+                    <ui:Label text="COMPANY FOUNDED" class="brand-kicker" />
+                    <ui:Label name="founded-company" class="brand-title" />
+                </ui:VisualElement>
+                <ui:Button name="founded-menu-button" text="Main Menu" class="ghost-button" />
+            </ui:VisualElement>
+            <ui:VisualElement class="panel">
+                <ui:Label text="The company exists in this session. Dashboard, finance, products, stores, staff and saving are the next foundation systems." class="section-subtitle" />
+                <ui:VisualElement class="founded-grid">
+                    <ui:VisualElement class="founded-card">
+                        <ui:Label text="BRAND" class="stat-label" />
+                        <ui:Label name="founded-brand" class="stat-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="founded-card">
+                        <ui:Label text="FOUNDER" class="stat-label" />
+                        <ui:Label name="founded-founder" class="stat-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="founded-card">
+                        <ui:Label text="INDUSTRY" class="stat-label" />
+                        <ui:Label name="founded-industry" class="stat-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="founded-card">
+                        <ui:Label text="DATE" class="stat-label" />
+                        <ui:Label name="founded-date" class="stat-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="founded-card">
+                        <ui:Label text="CASH" class="stat-label" />
+                        <ui:Label name="founded-cash" class="stat-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="founded-card">
+                        <ui:Label text="REPUTATION" class="stat-label" />
+                        <ui:Label name="founded-reputation" class="stat-value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

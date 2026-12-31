@@ -4,7 +4,7 @@ Projek ini ialah permainan Android **Technology Empire Tycoon**. Spesifikasi ind
 
 ## Status
 
-Perancangan. Jangan anggap kod permainan sudah wujud sehingga folder projek enjin ditambah.
+Fasa 1 sedang dibangunkan dalam Unity 6000.7.1f1. Menu utama, permainan baru dan penubuhan syarikat sudah ada. Jangan anggap sistem Fasa 1 yang lain siap sehingga ia diuji.
 
 ## Peraturan
 
