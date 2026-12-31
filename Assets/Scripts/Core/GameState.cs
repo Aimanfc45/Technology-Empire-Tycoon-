@@ -20,6 +20,8 @@ namespace TechnologyEmpire.Core
         public int Expenses;
         public List<LedgerEntry> Ledger = new List<LedgerEntry>();
         public List<string> Activity = new List<string>();
+        public List<EmployeeRecord> Employees = new List<EmployeeRecord>();
+        public List<StoreRecord> Stores = new List<StoreRecord>();
 
         public int Profit
         {
@@ -54,6 +56,7 @@ namespace TechnologyEmpire.Core
             state.Activity.Add(state.DateLabel + "  ·  " + companyName + " was founded by " + founderName + ".");
             state.Activity.Add(state.DateLabel + "  ·  Founding capital of $" + GameConstants.StartingCash.ToString("N0") + " was deposited.");
             state.Activity.Add(state.DateLabel + "  ·  No sales, stores, or payroll have been recorded yet.");
+            FinanceLedger.Recalculate(state);
             return state;
         }
 

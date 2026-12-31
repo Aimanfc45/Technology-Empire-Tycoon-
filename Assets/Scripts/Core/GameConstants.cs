@@ -9,5 +9,10 @@ namespace TechnologyEmpire.Core
         public const int MinNameLength = 3;
         public const int MaxNameLength = 32;
         public const int SaveSlotCount = 3;
+        public const int SaveVersion = 1;
+        public const int StoreOpenCost = 4000;
+        public const int SalespersonWage = 80;
+        public const int OrderClerkWage = 70;
+        public const int StoreManagerWage = 120;
     }
 }

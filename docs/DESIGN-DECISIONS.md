@@ -65,6 +65,7 @@ GDD §4 membenarkan beberapa syarikat. Fasa 1 menyenaraikan “sistem syarikat�
 | O06 | Nama pemain / avatar | Nama pengasas wajib; avatar 2D ringkas | Cukup untuk identiti tanpa sistem watak |
 | O07 | Kelajuan masa lalai | 1 saat nyata ≈ 1 hari permainan pada kelajuan 1x | Tycoon mudah diikuti pada telefon |
 | O08 | Muat turun aset tambahan | Tangguh ke Fasa 3; Fasa 1 dibungkus dalam APK | Kurangkan pergantungan rangkaian semasa asas dibina |
+| O09 | Kos kewangan permulaan | Buka kedai $4,000; gaji semasa diambil bekerja: jurujual $80, kerani $70, pengurus $120. Tiada pinjaman atau overdraf lagi, jadi bayaran yang melebihi tunai ditolak. | Jumlah ini belum dikunci dalam GDD, dan diperlukan supaya lejar merekod kos sebenar. |
 
 ## Cadangan seni bina
 

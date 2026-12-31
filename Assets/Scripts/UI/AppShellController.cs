@@ -23,7 +23,9 @@ namespace TechnologyEmpire.UI
         private VisualElement root;
         private readonly List<Button> industryButtons = new List<Button>();
         private string selectedIndustryId;
+        private string selectedRoleId;
         private string activeDashboardPage = "overview";
+        private int pendingSaveSlot;
 
         public VisualElement Root
         {
@@ -70,6 +72,14 @@ namespace TechnologyEmpire.UI
             root.Q<Button>("founded-dashboard-button").clicked += OpenDashboard;
             root.Q<Button>("dash-menu-button").clicked += ShowMenu;
             root.Q<Button>("settings-menu-button").clicked += ShowMenu;
+            root.Q<Button>("open-store-button").clicked += OpenStore;
+            root.Q<Button>("hire-employee-button").clicked += HireEmployee;
+            root.Q<Button>("role-salesperson").clicked += () => SelectRole("salesperson");
+            root.Q<Button>("role-clerk").clicked += () => SelectRole("clerk");
+            root.Q<Button>("role-manager").clicked += () => SelectRole("manager");
+            root.Q<Button>("save-slot-1").clicked += () => SaveSlot(1);
+            root.Q<Button>("save-slot-2").clicked += () => SaveSlot(2);
+            root.Q<Button>("save-slot-3").clicked += () => SaveSlot(3);
 
             for (int i = 0; i < DashboardPages.Length; i++)
             {
@@ -146,16 +156,19 @@ namespace TechnologyEmpire.UI
                 copy.AddToClassList("slot-copy");
                 var title = new Label("Save Slot " + slot);
                 title.AddToClassList("slot-title");
-                var detail = new Label("Empty. There is no saved company in this slot.");
+                bool exists = CompanySaveService.SlotExists(slot);
+                var detail = new Label(CompanySaveService.DescribeSlot(slot));
                 detail.AddToClassList("slot-detail");
                 copy.Add(title);
                 copy.Add(detail);
 
+                int capturedSlot = slot;
                 var loadButton = new Button();
                 loadButton.name = "load-slot-" + slot;
                 loadButton.text = "Load";
                 loadButton.AddToClassList("secondary-button");
-                loadButton.SetEnabled(false);
+                loadButton.SetEnabled(exists);
+                loadButton.clicked += () => LoadSlot(capturedSlot);
 
                 row.Add(copy);
                 row.Add(loadButton);
@@ -305,10 +318,19 @@ namespace TechnologyEmpire.UI
 
             FillLines("activity-list", state.Activity);
 
+            root.Q<Label>("finance-capital").text = Money(FinanceLedger.OpeningCapital(state));
             root.Q<Label>("finance-cash").text = cash;
             root.Q<Label>("finance-revenue").text = revenue;
             root.Q<Label>("finance-expenses").text = expenses;
             root.Q<Label>("finance-profit").text = profit;
+            root.Q<Label>("finance-cash-chart").text = cash;
+            root.Q<Label>("finance-revenue-chart").text = revenue;
+            root.Q<Label>("finance-expense-chart").text = expenses;
+            root.Q<Label>("finance-profit-chart").text = profit;
+            SetBar("finance-cash-bar", state.Cash, chartMax);
+            SetBar("finance-revenue-bar", state.Revenue, chartMax);
+            SetBar("finance-expense-bar", state.Expenses, chartMax);
+            SetBar("finance-profit-bar", Mathf.Abs(state.Profit), chartMax);
             var ledgerLines = new List<string>();
             for (int i = 0; i < state.Ledger.Count; i++)
             {
@@ -320,8 +342,20 @@ namespace TechnologyEmpire.UI
             FillLines("ledger-list", ledgerLines);
 
             root.Q<Label>("products-industry").text = state.IndustryName;
-            root.Q<Label>("stores-cash").text = "No stores are open. Cash available: " + cash + ".";
-            root.Q<Label>("employees-payroll").text = "Payroll this period: " + Money(0) + ". No wages have been paid.";
+            root.Q<Label>("stores-cash").text = "Opening a store records an operating cost of " + Money(GameConstants.StoreOpenCost) + ". Cash available: " + cash + ".";
+            RefreshStores(state);
+            int payroll = 0;
+            var employeeLines = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < state.Employees.Count; i++)
+            {
+                EmployeeRecord employee = state.Employees[i];
+                payroll += employee.Wage;
+                employeeLines.Add(employee.Name + "  ·  " + employee.RoleName + "  ·  " + Money(employee.Wage));
+            }
+
+            root.Q<Label>("employees-payroll").text = "Payroll recorded from hiring: " + Money(payroll) + ".";
+            FillLines("employee-list", employeeLines);
+            root.Q<Label>("employee-empty").style.display = state.Employees.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
             root.Q<Label>("research-industry").text = "Industry  ·  " + state.IndustryName;
 
             root.Q<Label>("report-company").text = "Company: " + state.CompanyName + "  ·  Brand: " + state.BrandName;
@@ -336,6 +370,83 @@ namespace TechnologyEmpire.UI
             root.Q<Label>("settings-company").text = "Company: " + state.CompanyName;
             root.Q<Label>("settings-brand").text = "Brand: " + state.BrandName;
             root.Q<Label>("settings-founder").text = "Founder: " + state.FounderName;
+        }
+
+        public void SelectRole(string roleId)
+        {
+            selectedRoleId = roleId;
+            root.Q<Button>("role-salesperson").EnableInClassList("nav-button-active", roleId == "salesperson");
+            root.Q<Button>("role-clerk").EnableInClassList("nav-button-active", roleId == "clerk");
+            root.Q<Button>("role-manager").EnableInClassList("nav-button-active", roleId == "manager");
+        }
+
+        public void HireEmployee()
+        {
+            if (!GameSession.Instance.TryHireEmployee(root.Q<TextField>("employee-name-field").value, selectedRoleId, out string error))
+            {
+                root.Q<Label>("employee-error").text = error;
+                return;
+            }
+
+            root.Q<TextField>("employee-name-field").value = string.Empty;
+            root.Q<Label>("employee-error").text = string.Empty;
+            ShowDashboardPage("employees");
+        }
+
+        public void OpenStore()
+        {
+            if (!GameSession.Instance.TryOpenStore(root.Q<TextField>("store-name-field").value, out string error))
+            {
+                root.Q<Label>("store-error").text = error;
+                return;
+            }
+
+            root.Q<TextField>("store-name-field").value = string.Empty;
+            root.Q<Label>("store-error").text = string.Empty;
+            ShowDashboardPage("stores");
+        }
+
+        public void SaveSlot(int slot)
+        {
+            if (CompanySaveService.SlotExists(slot) && pendingSaveSlot != slot)
+            {
+                pendingSaveSlot = slot;
+                root.Q<Label>("finance-status").text = "Slot " + slot + " already has a company. Press Save Slot " + slot + " again to overwrite it.";
+                return;
+            }
+
+            pendingSaveSlot = 0;
+            if (!GameSession.Instance.TrySaveSlot(slot, out string error))
+            {
+                root.Q<Label>("finance-status").text = error;
+                return;
+            }
+
+            root.Q<Label>("finance-status").text = "Saved financial records and company data to Slot " + slot + ".";
+        }
+
+        public void LoadSlot(int slot)
+        {
+            if (!GameSession.Instance.TryLoadSlot(slot, out string error))
+            {
+                ShowSlots();
+                return;
+            }
+
+            OpenDashboard();
+        }
+
+        private void RefreshStores(GameState state)
+        {
+            var lines = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < state.Stores.Count; i++)
+            {
+                StoreRecord store = state.Stores[i];
+                lines.Add(store.Name + "  ·  " + Money(store.OpenCost) + "  ·  Open");
+            }
+
+            FillLines("store-list", lines);
+            root.Q<Label>("store-empty").style.display = state.Stores.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void FillLines(string listName, List<string> lines)
