@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace TechnologyEmpire.Core
 {
@@ -15,10 +16,19 @@ namespace TechnologyEmpire.Core
         public int Day;
         public int Cash;
         public int Reputation;
+        public int Revenue;
+        public int Expenses;
+        public List<LedgerEntry> Ledger = new List<LedgerEntry>();
+        public List<string> Activity = new List<string>();
+
+        public int Profit
+        {
+            get { return Revenue - Expenses; }
+        }
 
         public static GameState CreateNew(string founderName, string companyName, string brandName, IndustryDefinition industry)
         {
-            return new GameState
+            var state = new GameState
             {
                 FounderName = founderName,
                 CompanyName = companyName,
@@ -29,8 +39,22 @@ namespace TechnologyEmpire.Core
                 Month = GameConstants.StartingMonth,
                 Day = GameConstants.StartingDay,
                 Cash = GameConstants.StartingCash,
-                Reputation = 10
+                Reputation = 10,
+                Revenue = 0,
+                Expenses = 0
             };
+
+            state.Ledger.Add(new LedgerEntry
+            {
+                DateLabel = state.DateLabel,
+                Description = "Founding capital",
+                Amount = GameConstants.StartingCash,
+                Kind = "capital"
+            });
+            state.Activity.Add(state.DateLabel + "  ·  " + companyName + " was founded by " + founderName + ".");
+            state.Activity.Add(state.DateLabel + "  ·  Founding capital of $" + GameConstants.StartingCash.ToString("N0") + " was deposited.");
+            state.Activity.Add(state.DateLabel + "  ·  No sales, stores, or payroll have been recorded yet.");
+            return state;
         }
 
         public string DateLabel
