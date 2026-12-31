@@ -8,11 +8,22 @@ namespace TechnologyEmpire.UI
     [RequireComponent(typeof(PanelRenderer))]
     public sealed class AppShellController : MonoBehaviour
     {
+        private static readonly string[] Screens =
+        {
+            "menu-screen", "slots-screen", "create-screen", "founded-screen", "dashboard-screen"
+        };
+
+        private static readonly string[] DashboardPages =
+        {
+            "overview", "finance", "products", "stores", "online", "employees", "research", "reports", "settings"
+        };
+
         private PanelRenderer panelRenderer;
         private int uiVersion;
         private VisualElement root;
         private readonly List<Button> industryButtons = new List<Button>();
         private string selectedIndustryId;
+        private string activeDashboardPage = "overview";
 
         public VisualElement Root
         {
@@ -56,6 +67,15 @@ namespace TechnologyEmpire.UI
             root.Q<Button>("found-company-button").clicked += FoundCompany;
             root.Q<Button>("founded-menu-button").clicked += ShowMenu;
             root.Q<Button>("founded-new-button").clicked += StartNewGame;
+            root.Q<Button>("founded-dashboard-button").clicked += OpenDashboard;
+            root.Q<Button>("dash-menu-button").clicked += ShowMenu;
+            root.Q<Button>("settings-menu-button").clicked += ShowMenu;
+
+            for (int i = 0; i < DashboardPages.Length; i++)
+            {
+                string page = DashboardPages[i];
+                root.Q<Button>("nav-" + page).clicked += () => ShowDashboardPage(page);
+            }
 
             VisualElement industryList = root.Q<VisualElement>("industry-list");
             industryList.Clear();
@@ -153,7 +173,7 @@ namespace TechnologyEmpire.UI
                 return;
             }
 
-            ShowFoundedCompany();
+            OpenDashboard();
         }
 
         public void SelectIndustry(string industryId)
@@ -202,9 +222,175 @@ namespace TechnologyEmpire.UI
             root.Q<Label>("founded-founder").text = state.FounderName;
             root.Q<Label>("founded-industry").text = state.IndustryName;
             root.Q<Label>("founded-date").text = state.DateLabel;
-            root.Q<Label>("founded-cash").text = "$" + state.Cash.ToString("N0");
+            root.Q<Label>("founded-cash").text = Money(state.Cash);
             root.Q<Label>("founded-reputation").text = state.Reputation.ToString();
             SetScreen("founded-screen");
+        }
+
+        public void OpenDashboard()
+        {
+            if (GameSession.Instance == null || !GameSession.Instance.HasActiveCompany)
+            {
+                ShowMenu();
+                return;
+            }
+
+            ShowDashboardPage("overview");
+        }
+
+        public void ShowDashboardPage(string page)
+        {
+            if (GameSession.Instance == null || !GameSession.Instance.HasActiveCompany)
+            {
+                ShowMenu();
+                return;
+            }
+
+            bool known = false;
+            for (int i = 0; i < DashboardPages.Length; i++)
+            {
+                if (DashboardPages[i] == page)
+                {
+                    known = true;
+                    break;
+                }
+            }
+
+            activeDashboardPage = known ? page : "overview";
+            RefreshDashboard();
+            SetScreen("dashboard-screen");
+
+            for (int i = 0; i < DashboardPages.Length; i++)
+            {
+                string current = DashboardPages[i];
+                VisualElement pageElement = root.Q<VisualElement>("page-" + current);
+                pageElement.style.display = current == activeDashboardPage ? DisplayStyle.Flex : DisplayStyle.None;
+                root.Q<Button>("nav-" + current).EnableInClassList("nav-button-active", current == activeDashboardPage);
+            }
+        }
+
+        private void RefreshDashboard()
+        {
+            GameState state = GameSession.Instance.Current;
+            root.Q<Label>("dash-company").text = state.CompanyName;
+            root.Q<Label>("dash-brand").text = state.BrandName + "  ·  " + state.IndustryName;
+            root.Q<Label>("dash-date").text = state.DateLabel;
+            root.Q<Label>("dash-kicker").text = PageKicker(activeDashboardPage);
+            root.Q<Label>("dash-title").text = PageTitle(activeDashboardPage);
+
+            string cash = Money(state.Cash);
+            string revenue = Money(state.Revenue);
+            string expenses = Money(state.Expenses);
+            string profit = Money(state.Profit);
+
+            root.Q<Label>("kpi-cash").text = cash;
+            root.Q<Label>("kpi-revenue").text = revenue;
+            root.Q<Label>("kpi-expenses").text = expenses;
+            root.Q<Label>("kpi-profit").text = profit;
+            root.Q<Label>("kpi-reputation").text = state.Reputation.ToString();
+            root.Q<Label>("kpi-date").text = state.DateLabel;
+            root.Q<Label>("overview-founder").text = "Founder  ·  " + state.FounderName;
+            root.Q<Label>("overview-industry").text = "Industry  ·  " + state.IndustryName;
+            root.Q<Label>("overview-brand").text = "Brand  ·  " + state.BrandName;
+
+            root.Q<Label>("chart-cash-value").text = cash;
+            root.Q<Label>("chart-revenue-value").text = revenue;
+            root.Q<Label>("chart-expense-value").text = expenses;
+            root.Q<Label>("chart-profit-value").text = profit;
+            int chartMax = Mathf.Max(state.Cash, Mathf.Max(state.Revenue, Mathf.Max(state.Expenses, Mathf.Abs(state.Profit))));
+            SetBar("chart-cash-bar", state.Cash, chartMax);
+            SetBar("chart-revenue-bar", state.Revenue, chartMax);
+            SetBar("chart-expense-bar", state.Expenses, chartMax);
+            SetBar("chart-profit-bar", Mathf.Abs(state.Profit), chartMax);
+
+            FillLines("activity-list", state.Activity);
+
+            root.Q<Label>("finance-cash").text = cash;
+            root.Q<Label>("finance-revenue").text = revenue;
+            root.Q<Label>("finance-expenses").text = expenses;
+            root.Q<Label>("finance-profit").text = profit;
+            var ledgerLines = new List<string>();
+            for (int i = 0; i < state.Ledger.Count; i++)
+            {
+                LedgerEntry entry = state.Ledger[i];
+                string sign = entry.Amount < 0 ? "-" : "+";
+                ledgerLines.Add(entry.DateLabel + "  ·  " + entry.Description + "  ·  " + sign + Money(Mathf.Abs(entry.Amount)));
+            }
+
+            FillLines("ledger-list", ledgerLines);
+
+            root.Q<Label>("products-industry").text = state.IndustryName;
+            root.Q<Label>("stores-cash").text = "No stores are open. Cash available: " + cash + ".";
+            root.Q<Label>("employees-payroll").text = "Payroll this period: " + Money(0) + ". No wages have been paid.";
+            root.Q<Label>("research-industry").text = "Industry  ·  " + state.IndustryName;
+
+            root.Q<Label>("report-company").text = "Company: " + state.CompanyName + "  ·  Brand: " + state.BrandName;
+            root.Q<Label>("report-date").text = "Date: " + state.DateLabel;
+            root.Q<Label>("report-cash").text = "Cash: " + cash;
+            root.Q<Label>("report-revenue").text = "Revenue: " + revenue;
+            root.Q<Label>("report-expenses").text = "Expenses: " + expenses;
+            root.Q<Label>("report-profit").text = "Profit: " + profit;
+            root.Q<Label>("report-reputation").text = "Reputation: " + state.Reputation;
+            root.Q<Label>("report-industry").text = "Industry: " + state.IndustryName + "  ·  Founder: " + state.FounderName;
+
+            root.Q<Label>("settings-company").text = "Company: " + state.CompanyName;
+            root.Q<Label>("settings-brand").text = "Brand: " + state.BrandName;
+            root.Q<Label>("settings-founder").text = "Founder: " + state.FounderName;
+        }
+
+        private void FillLines(string listName, List<string> lines)
+        {
+            VisualElement list = root.Q<VisualElement>(listName);
+            list.Clear();
+            for (int i = 0; i < lines.Count; i++)
+            {
+                var label = new Label(lines[i]);
+                label.AddToClassList("activity-row");
+                list.Add(label);
+            }
+        }
+
+        private void SetBar(string barName, int value, int max)
+        {
+            float percent = max <= 0 || value <= 0 ? 3f : Mathf.Clamp(value * 100f / max, 6f, 100f);
+            root.Q<VisualElement>(barName).style.height = Length.Percent(percent);
+        }
+
+        private static string PageKicker(string page)
+        {
+            switch (page)
+            {
+                case "finance": return "FINANCE";
+                case "products": return "PRODUCTS";
+                case "stores": return "STORES";
+                case "online": return "ONLINE SHOP";
+                case "employees": return "EMPLOYEES";
+                case "research": return "RESEARCH";
+                case "reports": return "REPORTS";
+                case "settings": return "SETTINGS";
+                default: return "OVERVIEW";
+            }
+        }
+
+        private static string PageTitle(string page)
+        {
+            switch (page)
+            {
+                case "finance": return "Cash and Ledger";
+                case "products": return "Product Catalog";
+                case "stores": return "Store Management";
+                case "online": return "Mail-Order Desk";
+                case "employees": return "Employee Management";
+                case "research": return "Research & Development";
+                case "reports": return "Company Reports";
+                case "settings": return "Settings";
+                default: return "Management Dashboard";
+            }
+        }
+
+        private static string Money(int amount)
+        {
+            return "$" + amount.ToString("N0");
         }
 
         private void RefreshIndustrySelection()
@@ -219,11 +405,10 @@ namespace TechnologyEmpire.UI
 
         private void SetScreen(string screenName)
         {
-            string[] screens = { "menu-screen", "slots-screen", "create-screen", "founded-screen" };
-            for (int i = 0; i < screens.Length; i++)
+            for (int i = 0; i < Screens.Length; i++)
             {
-                VisualElement screen = root.Q<VisualElement>(screens[i]);
-                screen.style.display = screens[i] == screenName ? DisplayStyle.Flex : DisplayStyle.None;
+                VisualElement screen = root.Q<VisualElement>(Screens[i]);
+                screen.style.display = Screens[i] == screenName ? DisplayStyle.Flex : DisplayStyle.None;
             }
         }
     }

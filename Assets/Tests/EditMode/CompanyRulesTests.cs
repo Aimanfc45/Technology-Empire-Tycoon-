@@ -38,6 +38,16 @@ namespace TechnologyEmpire.Tests
             Assert.AreEqual(1, state.Month);
             Assert.AreEqual(1, state.Day);
             Assert.AreEqual(GameConstants.StartingCash, state.Cash);
+            Assert.AreEqual(1, state.Month);
+            Assert.AreEqual(1, state.Day);
+            Assert.AreEqual(10, state.Reputation);
+            Assert.AreEqual(0, state.Revenue);
+            Assert.AreEqual(0, state.Expenses);
+            Assert.AreEqual(0, state.Profit);
+            Assert.AreEqual(1, state.Ledger.Count);
+            Assert.AreEqual("Founding capital", state.Ledger[0].Description);
+            Assert.AreEqual(GameConstants.StartingCash, state.Ledger[0].Amount);
+            Assert.AreEqual(3, state.Activity.Count);
         }
 
         [Test]

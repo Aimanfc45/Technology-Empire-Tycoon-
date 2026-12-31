@@ -110,12 +110,13 @@
                     <ui:Label name="founded-company" class="brand-title" />
                 </ui:VisualElement>
                 <ui:VisualElement class="topbar-actions">
+                    <ui:Button name="founded-dashboard-button" text="Open Dashboard" class="primary-button founded-open" />
                     <ui:Button name="founded-new-button" text="New Game" class="secondary-button" />
                     <ui:Button name="founded-menu-button" text="Main Menu" class="ghost-button" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="panel fill-panel">
-                <ui:Label text="This company is active in the current session. Use Resume Session from the main menu to return here." class="body-text" />
+                <ui:Label text="This company is active in the current session. Open the dashboard to manage it, or use Resume Session from the main menu." class="body-text" />
                 <ui:VisualElement class="founded-grid">
                     <ui:VisualElement class="founded-card">
                         <ui:Label text="BRAND" class="stat-label" />
@@ -140,6 +141,192 @@
                     <ui:VisualElement class="founded-card">
                         <ui:Label text="REPUTATION" class="stat-label" />
                         <ui:Label name="founded-reputation" class="stat-value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="dashboard-screen" class="screen dashboard-screen">
+            <ui:VisualElement class="dash-sidebar">
+                <ui:Label text="TECHNOLOGY EMPIRE" class="panel-kicker" />
+                <ui:Label name="dash-company" class="dash-company" />
+                <ui:Label name="dash-brand" class="dash-brand" />
+                <ui:Button name="nav-overview" text="Overview" class="nav-button" />
+                <ui:Button name="nav-finance" text="Finance" class="nav-button" />
+                <ui:Button name="nav-products" text="Products" class="nav-button" />
+                <ui:Button name="nav-stores" text="Stores" class="nav-button" />
+                <ui:Button name="nav-online" text="Online Shop" class="nav-button" />
+                <ui:Button name="nav-employees" text="Employees" class="nav-button" />
+                <ui:Button name="nav-research" text="Research &amp; Development" class="nav-button" />
+                <ui:Button name="nav-reports" text="Reports" class="nav-button" />
+                <ui:Button name="nav-settings" text="Settings" class="nav-button" />
+                <ui:Button name="dash-menu-button" text="Main Menu" class="ghost-button dash-menu" />
+            </ui:VisualElement>
+            <ui:VisualElement class="dash-main">
+                <ui:VisualElement class="dash-top">
+                    <ui:VisualElement>
+                        <ui:Label name="dash-kicker" text="OVERVIEW" class="panel-kicker" />
+                        <ui:Label name="dash-title" text="Management Dashboard" class="dash-title" />
+                    </ui:VisualElement>
+                    <ui:Label name="dash-date" class="year-chip" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="page-overview" class="dash-page">
+                    <ui:VisualElement class="kpi-row">
+                        <ui:VisualElement class="kpi-card"><ui:Label text="CASH" class="stat-label" /><ui:Label name="kpi-cash" class="kpi-value" /></ui:VisualElement>
+                        <ui:VisualElement class="kpi-card"><ui:Label text="REVENUE" class="stat-label" /><ui:Label name="kpi-revenue" class="kpi-value" /></ui:VisualElement>
+                        <ui:VisualElement class="kpi-card"><ui:Label text="EXPENSES" class="stat-label" /><ui:Label name="kpi-expenses" class="kpi-value" /></ui:VisualElement>
+                        <ui:VisualElement class="kpi-card"><ui:Label text="PROFIT" class="stat-label" /><ui:Label name="kpi-profit" class="kpi-value" /></ui:VisualElement>
+                        <ui:VisualElement class="kpi-card"><ui:Label text="REPUTATION" class="stat-label" /><ui:Label name="kpi-reputation" class="kpi-value" /></ui:VisualElement>
+                        <ui:VisualElement class="kpi-card"><ui:Label text="DATE" class="stat-label" /><ui:Label name="kpi-date" class="kpi-value" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dash-split">
+                        <ui:VisualElement class="panel dash-panel">
+                            <ui:Label text="CASH POSITION" class="panel-kicker" />
+                            <ui:Label text="Opening balance" class="section-title dash-section" />
+                            <ui:VisualElement class="chart-bars">
+                                <ui:VisualElement class="chart-col">
+                                    <ui:VisualElement class="chart-track"><ui:VisualElement name="chart-cash-bar" class="chart-bar chart-bar-gold" /></ui:VisualElement>
+                                    <ui:Label text="Cash" class="chart-caption" />
+                                    <ui:Label name="chart-cash-value" class="chart-amount" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="chart-col">
+                                    <ui:VisualElement class="chart-track"><ui:VisualElement name="chart-revenue-bar" class="chart-bar" /></ui:VisualElement>
+                                    <ui:Label text="Revenue" class="chart-caption" />
+                                    <ui:Label name="chart-revenue-value" class="chart-amount" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="chart-col">
+                                    <ui:VisualElement class="chart-track"><ui:VisualElement name="chart-expense-bar" class="chart-bar chart-bar-silver" /></ui:VisualElement>
+                                    <ui:Label text="Expenses" class="chart-caption" />
+                                    <ui:Label name="chart-expense-value" class="chart-amount" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="chart-col">
+                                    <ui:VisualElement class="chart-track"><ui:VisualElement name="chart-profit-bar" class="chart-bar chart-bar-gold" /></ui:VisualElement>
+                                    <ui:Label text="Profit" class="chart-caption" />
+                                    <ui:Label name="chart-profit-value" class="chart-amount" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="panel dash-panel">
+                            <ui:Label text="ACTIVITY" class="panel-kicker" />
+                            <ui:Label text="Company record" class="section-title dash-section" />
+                            <ui:VisualElement name="activity-list" class="activity-list" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="identity-row">
+                        <ui:Label name="overview-founder" class="identity-chip" />
+                        <ui:Label name="overview-industry" class="identity-chip" />
+                        <ui:Label name="overview-brand" class="identity-chip" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="page-finance" class="dash-page">
+                    <ui:VisualElement class="kpi-row">
+                        <ui:VisualElement class="kpi-card"><ui:Label text="CASH" class="stat-label" /><ui:Label name="finance-cash" class="kpi-value" /></ui:VisualElement>
+                        <ui:VisualElement class="kpi-card"><ui:Label text="REVENUE" class="stat-label" /><ui:Label name="finance-revenue" class="kpi-value" /></ui:VisualElement>
+                        <ui:VisualElement class="kpi-card"><ui:Label text="EXPENSES" class="stat-label" /><ui:Label name="finance-expenses" class="kpi-value" /></ui:VisualElement>
+                        <ui:VisualElement class="kpi-card"><ui:Label text="PROFIT" class="stat-label" /><ui:Label name="finance-profit" class="kpi-value" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="panel dash-panel fill-panel">
+                        <ui:Label text="LEDGER" class="panel-kicker" />
+                        <ui:Label text="Recorded transactions" class="section-title dash-section" />
+                        <ui:Label text="Founding capital is cash on hand. It is not counted as revenue." class="body-text" />
+                        <ui:VisualElement name="ledger-list" class="activity-list" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="page-products" class="dash-page">
+                    <ui:VisualElement class="panel dash-panel fill-panel">
+                        <ui:Label text="PRODUCTS" class="panel-kicker" />
+                        <ui:Label name="products-industry" class="section-title dash-section" />
+                        <ui:Label text="No products are on the books yet. The starting industry is recorded, and the catalog stays empty until products are added." class="body-text" />
+                        <ui:VisualElement class="table-head">
+                            <ui:Label text="Product" class="table-cell" />
+                            <ui:Label text="Price" class="table-cell" />
+                            <ui:Label text="Stock" class="table-cell" />
+                        </ui:VisualElement>
+                        <ui:Label text="No product rows." class="empty-row" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="page-stores" class="dash-page">
+                    <ui:VisualElement class="panel dash-panel fill-panel">
+                        <ui:Label text="STORES" class="panel-kicker" />
+                        <ui:Label text="Physical premises" class="section-title dash-section" />
+                        <ui:Label name="stores-cash" class="body-text" />
+                        <ui:VisualElement class="table-head">
+                            <ui:Label text="Store" class="table-cell" />
+                            <ui:Label text="Staff" class="table-cell" />
+                            <ui:Label text="Status" class="table-cell" />
+                        </ui:VisualElement>
+                        <ui:Label text="No stores are open." class="empty-row" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="page-online" class="dash-page">
+                    <ui:VisualElement class="panel dash-panel fill-panel">
+                        <ui:Label text="ONLINE SHOP" class="panel-kicker" />
+                        <ui:Label text="Catalog and mail-order" class="section-title dash-section" />
+                        <ui:Label text="In 1892 this channel is catalog and mail-order. No orders have been received, and warehouse stock is still empty." class="body-text" />
+                        <ui:VisualElement class="table-head">
+                            <ui:Label text="Order" class="table-cell" />
+                            <ui:Label text="Items" class="table-cell" />
+                            <ui:Label text="Status" class="table-cell" />
+                        </ui:VisualElement>
+                        <ui:Label name="online-orders" text="No mail-order records." class="empty-row" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="page-employees" class="dash-page">
+                    <ui:VisualElement class="panel dash-panel fill-panel">
+                        <ui:Label text="EMPLOYEES" class="panel-kicker" />
+                        <ui:Label text="Payroll" class="section-title dash-section" />
+                        <ui:Label name="employees-payroll" class="body-text" />
+                        <ui:VisualElement class="table-head">
+                            <ui:Label text="Name" class="table-cell" />
+                            <ui:Label text="Role" class="table-cell" />
+                            <ui:Label text="Wage" class="table-cell" />
+                        </ui:VisualElement>
+                        <ui:Label text="No employees have been hired." class="empty-row" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="page-research" class="dash-page">
+                    <ui:VisualElement class="panel dash-panel fill-panel">
+                        <ui:Label text="RESEARCH &amp; DEVELOPMENT" class="panel-kicker" />
+                        <ui:Label text="Research is locked" class="section-title dash-section" />
+                        <ui:Label text="The research tree is not open for this 1892 company. This screen stays available so the lock and its reason can be reviewed. No research projects can be started from here." class="body-text" />
+                        <ui:Label name="research-industry" class="identity-chip" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="page-reports" class="dash-page">
+                    <ui:VisualElement class="panel dash-panel fill-panel">
+                        <ui:Label text="REPORTS" class="panel-kicker" />
+                        <ui:Label text="Founding snapshot" class="section-title dash-section" />
+                        <ui:VisualElement class="report-grid">
+                            <ui:Label name="report-company" class="report-line" />
+                            <ui:Label name="report-date" class="report-line" />
+                            <ui:Label name="report-cash" class="report-line" />
+                            <ui:Label name="report-revenue" class="report-line" />
+                            <ui:Label name="report-expenses" class="report-line" />
+                            <ui:Label name="report-profit" class="report-line" />
+                            <ui:Label name="report-reputation" class="report-line" />
+                            <ui:Label name="report-industry" class="report-line" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="page-settings" class="dash-page">
+                    <ui:VisualElement class="panel dash-panel fill-panel">
+                        <ui:Label text="SETTINGS" class="panel-kicker" />
+                        <ui:Label text="Company and display" class="section-title dash-section" />
+                        <ui:Label name="settings-company" class="report-line" />
+                        <ui:Label name="settings-brand" class="report-line" />
+                        <ui:Label name="settings-founder" class="report-line" />
+                        <ui:Label text="Orientation: Landscape" class="report-line" />
+                        <ui:Label text="There are no in-app purchases. Save slots are listed from the main menu and remain empty until saving is available." class="body-text" />
+                        <ui:Button name="settings-menu-button" text="Return to Main Menu" class="secondary-button" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
